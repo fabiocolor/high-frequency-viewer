@@ -1,0 +1,4 @@
+third_party/** -text
+*.sh text eol=lf
+*.desktop text eol=lf
+Dockerfile text eol=lf

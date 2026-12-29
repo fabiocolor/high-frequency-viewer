@@ -1,0 +1,13 @@
+{
+  "repository": "https://github.com/fabiocolor/Advanced-Dirt-Removal",
+  "commit": "26c82a2bc9e993c7cb203caaa820819596027d15",
+  "source": "cli/src",
+  "license": "MIT",
+  "note": "Verbatim copies of the adr tool's DPX/OpenEXR reader, used by the file viewers. tools/check_vendor.py verifies these hashes.",
+  "files": {
+    "image_io.cpp": "04213b2dd7452977f8d7a60af0f8a5f7b01b4eb9c8edab6f2064e2e7d57aba81",
+    "image_io.h": "bd4fce39e6e9cfcae04fcb00af2ef4c984a8f63126fc7f69be2647ca7eac16bf",
+    "exr_piz.cpp": "a37d6ce9e6a54606ee9a76451dfc1466152da405f76ce4fc4f62067490a2c3a6",
+    "LICENSE": "41de92ee94c0595cb45d8d46fc6b9794930cbb8d369acc4844b911e82ea80101"
+  }
+}

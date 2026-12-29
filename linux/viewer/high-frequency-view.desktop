@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=High frequency view
+Comment=Shows dirt, dust and scratches on top of any viewer
+Exec=high-frequency-view %F
+Terminal=false
+Categories=AudioVideo;Video;
+MimeType=image/x-dpx;image/x-exr;
+Actions=toggle;
+
+[Desktop Action toggle]
+Name=Turn on or off
+Exec=high-frequency-view --toggle

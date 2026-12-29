@@ -1,0 +1,11 @@
+{
+  "repository": "https://github.com/fabiocolor/Advanced-Dirt-Removal",
+  "commit": "26c82a2bc9e993c7cb203caaa820819596027d15",
+  "license": "MIT",
+  "note": "Verbatim copies. Only adr_high_frequency (and what finish.cpp needs to compile) is used; tools/check_vendor.py verifies these hashes.",
+  "files": {
+    "include/adr/adr.h": "dd02877d3dc4abb846c43f5cc78f4e6ec83e60ba3e6f222e52dc9281a4dd28da",
+    "src/finish.cpp": "ae73825bbf852b534d1ba074a13eaf4cde4b8ca5589006d63bd92c60a1c32afa",
+    "LICENSE": "41de92ee94c0595cb45d8d46fc6b9794930cbb8d369acc4844b911e82ea80101"
+  }
+}

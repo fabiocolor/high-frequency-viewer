@@ -1,0 +1,42 @@
+cmake_minimum_required(VERSION 3.21)
+if(NOT CMAKE_BUILD_TYPE)
+  set(CMAKE_BUILD_TYPE Release CACHE STRING "Build type")
+endif()
+set(CMAKE_OSX_DEPLOYMENT_TARGET 14.0 CACHE STRING "Oldest macOS supported")
+set(CMAKE_OSX_ARCHITECTURES "arm64;x86_64" CACHE STRING "Universal build")
+project(HighFrequencyViewer VERSION 1.1.1 LANGUAGES C CXX)
+
+if(APPLE)
+  enable_language(OBJCXX)
+  set(CMAKE_OBJCXX_STANDARD 17)
+endif()
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_POSITION_INDEPENDENT_CODE ON)
+if(MSVC)
+  # Static CRT: the viewer needs no redistributable. /fp:precise and no
+  # contraction keep the engine's float results the same as in Advanced Dirt Removal.
+  set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+  add_compile_options(/fp:precise /utf-8 /W3)
+else()
+  add_compile_options(-ffp-contract=off)
+endif()
+
+# The High frequency function from Advanced Dirt Removal (vendored, see third_party/adr-engine/UPSTREAM.json).
+add_library(hf_engine STATIC third_party/adr-engine/src/finish.cpp)
+target_include_directories(hf_engine PUBLIC third_party/adr-engine/include)
+if(MSVC)
+  target_compile_definitions(hf_engine PRIVATE _CRT_SECURE_NO_WARNINGS)
+endif()
+
+if(WIN32)
+  add_subdirectory(windows/viewer)
+else()
+  add_subdirectory(common)
+  if(APPLE)
+    add_subdirectory(macos/viewer)
+  else()
+    add_subdirectory(linux/viewer)
+  endif()
+endif()
