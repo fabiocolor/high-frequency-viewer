@@ -159,10 +159,12 @@ def main():
     err = np.abs(region(screen("8-on-again")) - expected)
     check("on again without asking", err.max() <= 1.01 / 255, f"{err.max() * 255:.2f}")
     # The floating button: right-click menu, then left click to switch off.
+    # Dismiss the menu by clicking empty desktop rather than Escape: on older SDL2 (e.g. Rocky 8),
+    # XUngrabKeyboard while Escape is still held delivers KeymapNotify to ffplay and quits it.
     xdo("mousemove", 50, 90, "click", 3)
     time.sleep(0.6)
     screen("9-menu")
-    xdo("key", "Escape")
+    xdo("mousemove", 5, 5, "click", 1)
     time.sleep(0.4)
     xdo("mousemove", 50, 90, "click", 1)
     time.sleep(0.8)
