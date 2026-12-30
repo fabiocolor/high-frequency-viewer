@@ -23,9 +23,18 @@ else()
   add_compile_options(-ffp-contract=off)
 endif()
 
+option(HF_STATIC_LIBSTDCPP "Link libstdc++ and libgcc statically on Linux" OFF)
+if(UNIX AND NOT APPLE AND HF_STATIC_LIBSTDCPP)
+  add_link_options(-static-libstdc++ -static-libgcc)
+endif()
+
 # The High frequency function from Advanced Dirt Removal (vendored, see third_party/adr-engine/UPSTREAM.json).
 add_library(hf_engine STATIC third_party/adr-engine/src/finish.cpp)
 target_include_directories(hf_engine PUBLIC third_party/adr-engine/include)
+if(UNIX)
+  find_package(Threads REQUIRED)
+  target_link_libraries(hf_engine PUBLIC Threads::Threads)
+endif()
 if(MSVC)
   target_compile_definitions(hf_engine PRIVATE _CRT_SECURE_NO_WARNINGS)
 endif()

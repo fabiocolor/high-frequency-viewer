@@ -10,10 +10,23 @@ if [ "$1" = "--remove" ]; then
   echo "Removed."
   exit 0
 fi
-missing=$(ldd ./high-frequency-view | grep "not found" || true)
+ldd_status=0
+ldd_out=$(LC_ALL=C ldd ./high-frequency-view 2>&1) || ldd_status=$?
+linker_err=$(printf '%s\n' "$ldd_out" | grep -E "version .* not found|error while loading|not a dynamic executable" || true)
+if [ -z "$linker_err" ] && [ "$ldd_status" -ne 0 ]; then
+  linker_err=$(printf '%s\n' "$ldd_out" | grep -v '^[[:space:]]' || true)
+  [ -n "$linker_err" ] || linker_err="$ldd_out"
+fi
+missing=$(printf '%s\n' "$ldd_out" | grep "=> not found" || true)
+if [ -n "$linker_err" ]; then
+  echo "Cannot run high-frequency-view on this system (dynamic linker error):" >&2
+  printf '%s\n' "$linker_err" >&2
+fi
 if [ -n "$missing" ]; then
-  echo "Missing libraries (install GTK 3, libXcomposite and libXdamage with your package manager):"
-  echo "$missing"
+  echo "Missing libraries (install GTK 3, libXcomposite and libXdamage with your package manager):" >&2
+  printf '%s\n' "$missing" >&2
+fi
+if [ -n "$linker_err" ] || [ -n "$missing" ]; then
   exit 1
 fi
 mkdir -p "$BIN" "$APPS"

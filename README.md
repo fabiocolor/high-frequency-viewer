@@ -82,7 +82,9 @@ app again. It appears in the menu bar as **HF**.
 **Linux.** Unpack the archive and run `./install.sh`. It installs for the
 current user, and `./install.sh --remove` takes it away. GTK 3, libXcomposite
 and libXdamage are required. `high-frequency-view --toggle` switches the view
-from a desktop shortcut.
+from a desktop shortcut. On Wayland sessions, XWayland is required and the
+overlay covers applications running through XWayland (such as DaVinci Resolve,
+Nuke and Natron).
 
 ## Use
 
@@ -144,7 +146,7 @@ macOS, with Xcode, CMake, and Python with pytest and numpy:
 
     installers/mac/build.sh
 
-Linux, with Docker:
+Linux, with Docker or Podman:
 
     installers/linux/build.sh
 
